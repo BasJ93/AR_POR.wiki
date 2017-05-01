@@ -1,10 +1,8 @@
-Welcome to the AR_POR wiki!
+=Writing with the ABB IRB120=
 
-Writing with the ABB IRB120
+===The writing===
 
-The writing 
-
-==The alfabet==
+===The alfabet===
 
 To be able to write all words with the ABB IRB120 all of the letters had to be programmed in the code.
 For every letter there is an xOffset, yOffset, safeOffset and a step. 
