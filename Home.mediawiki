@@ -16,6 +16,7 @@ The safeOffset is the space the pencil has to be lifted when it has to chance lo
 The parameter step is used to make the letter bigger or smaller, the max dimensions of a letter are (10xstep) x (10xstep). The parameters yOffset is also used to write all the letters next to each other. 
 
 After every letter the yOffset will be lowered with 10xstep and a litle space so the next letter can be written next to the letter. 
+
 At the beginning, when the word has been given, the program will check how many letters are in the word and will than set a proper yOffset for the first letter to make sure the text is centered in relation to the base of the robot.
 
 As an example of the code: The letter T
