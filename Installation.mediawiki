@@ -9,3 +9,9 @@
 ::The [http://wiki.ros.org/abb ABB metapackage].
 
 ::The [http://wiki.ros.org/abb_experimental ABB experimental metapackage].
+
+*Clone the source of the demo.
+
+<code>git clone https://github.com/BasJ93/AR_POR.git</code>
+
+
