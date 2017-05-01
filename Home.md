@@ -16,51 +16,36 @@ EigenSTL::vector_Affine3d createT(EigenSTL::vector_Affine3d points, float safeOf
   for (unsigned int i = 0; i < 1; i++) // De offset vereist maar 1 stap dus na een keer doorlopen zal die naar de volgende for loop gaan.
   {
     Eigen::Affine3d pose;
-    pose = Eigen::Translation3d((xOffset + step *10), yOffset, safeOffset); // De pen begint rechtsboven 
-    points.push_back(pose);// Geef de punt mee aan de vector
+    pose = Eigen::Translation3d((xOffset + step *10), yOffset, safeOffset); // De pen begint rechtsboven.
+    points.push_back(pose);// Geef de punt mee aan de vector.
   } 	
   //Part 1/2
   for (unsigned int i = 0; i < 11; i++)// Dit gedeelte van de T word in 10 stappen beschreven.
   {
     Eigen::Affine3d pose;
-    pose = Eigen::Translation3d((xOffset + step * 10), yOffset - step * i, 0.0);
-    points.push_back(pose);
+    pose = Eigen::Translation3d((xOffset + step * 10), yOffset - step * i, 0.0);// Hierbij word de pen in 10 stappen naar rechts verplaatst en de hoofte blijft hetzelfde doordat de xOffset + step x 10 niet veranderd.
+    points.push_back(pose);// Geef de punten mee aan de vector.
   }  
   //Move the tool from the worksurface
-  for (unsigned int i = 0; i<1; i++)
+  for (unsigned int i = 0; i<1; i++) // De pen wordt van het papier afgehaald
   {
     Eigen::Affine3d pose;
-    pose = Eigen::Translation3d((xOffset + step * 10) , (yOffset - step * 10), safeOffset);
-
-    Eigen::Matrix3d m;
-    m = Eigen::AngleAxisd(0.0, Eigen::Vector3d::UnitX()) * Eigen::AngleAxisd(M_PI, Eigen::Vector3d::UnitY()) * Eigen::AngleAxisd(0.0, Eigen::Vector3d::UnitZ());
-    pose.linear() = m;
-
-    points.push_back(pose);
+    pose = Eigen::Translation3d((xOffset + step * 10) , (yOffset - step * 10), safeOffset);// De z coordinaat wordt veranderd om de pen van het papier te halen.
+    points.push_back(pose);// Geef de punten mee aan de vector.
   } 
   //Move the tool to part 2/2
-  for (unsigned int i = 0; i<1; i++)
+  for (unsigned int i = 0; i<1; i++)// Beweeg naar het volgende coordinaat in een stap.
   {
     Eigen::Affine3d pose;
-    pose = Eigen::Translation3d((xOffset + step * 10), (yOffset - step * 5) , safeOffset);
-
-    Eigen::Matrix3d m;
-    m = Eigen::AngleAxisd(0.0, Eigen::Vector3d::UnitX()) * Eigen::AngleAxisd(M_PI, Eigen::Vector3d::UnitY()) * Eigen::AngleAxisd(0.0, Eigen::Vector3d::UnitZ());
-    pose.linear() = m;
-
-    points.push_back(pose);
+    pose = Eigen::Translation3d((xOffset + step * 10), (yOffset - step * 5) , safeOffset);// De hoogte blijft hetzelfde en hij zal in het midden van de bovenste streep komen te staan.
+    points.push_back(pose);// Geef de punten mee aan de vector.
   } 
   //Part 2/2
-  for (unsigned int i = 0; i < 11; i++)
+  for (unsigned int i = 0; i < 11; i++)// Dit gedeelte van de T word in 10 stappen beschreven.
   {
     Eigen::Affine3d pose;
-    pose = Eigen::Translation3d((xOffset + step * 10) - step * i, (yOffset - step * 5), 0.0);
-
-    Eigen::Matrix3d m;
-    m = Eigen::AngleAxisd(0.0, Eigen::Vector3d::UnitX()) * Eigen::AngleAxisd(M_PI, Eigen::Vector3d::UnitY()) * Eigen::AngleAxisd(0.0, Eigen::Vector3d::UnitZ());
-    pose.linear() = m;
-
-    points.push_back(pose);
+    pose = Eigen::Translation3d((xOffset + step * 10) - step * i, (yOffset - step * 5), 0.0);// Hierbij blijft de yOffset hetzelfde en zal de xOffset afnemen van + step x 10 naa
+    points.push_back(pose);// Geef de punten mee aan de vector.
   }   
   //Move the tool from the worksurface
   for (unsigned int i = 0; i<1; i++)
@@ -72,7 +57,7 @@ EigenSTL::vector_Affine3d createT(EigenSTL::vector_Affine3d points, float safeOf
     m = Eigen::AngleAxisd(0.0, Eigen::Vector3d::UnitX()) * Eigen::AngleAxisd(M_PI, Eigen::Vector3d::UnitY()) * Eigen::AngleAxisd(0.0, Eigen::Vector3d::UnitZ());
     pose.linear() = m;
 
-    points.push_back(pose);
+    points.push_back(pose);// Geef de punten mee aan de vector.
   }   
   return points;
 }
