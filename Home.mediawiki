@@ -12,20 +12,34 @@ For every letter there is an xOffset, yOffset and a safeOffset. The xOffset is f
 As an example of the code: The letter T
 <code>
 //T
+
 EigenSTL::vector_Affine3d createT(EigenSTL::vector_Affine3d points, float safeOffset, float xOffset, float yOffset, float step) // Krijg een vector met de parameters point, safeOffset, xOffset, yOffset en step.
+
 {
+
 //Offset
+
   for (unsigned int i = 0; i < 1; i++) // De offset vereist maar 1 stap dus na een keer doorlopen zal die naar de volgende for loop gaan.
+
   {
+
     Eigen::Affine3d pose;
+
     pose = Eigen::Translation3d((xOffset + step *10), yOffset, safeOffset); // De pen begint rechtsboven.
+
     points.push_back(pose);// Geef de punt mee aan de vector.
+
   } 	
   //Part 1/2
+
   for (unsigned int i = 0; i < 11; i++)// Dit gedeelte van de T word in 10 stappen beschreven.
+
   {
+
     Eigen::Affine3d pose;
+
     pose = Eigen::Translation3d((xOffset + step * 10), yOffset - step * i, 0.0);// Hierbij word de pen in 10 stappen naar rechts verplaatst en de hoofte blijft hetzelfde doordat de xOffset + step x 10 niet veranderd.
+
     points.push_back(pose);// Geef de punten mee aan de vector.
   }  
   //Move the tool from the worksurface
