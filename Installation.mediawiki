@@ -1,0 +1,11 @@
+=To install and run the Descartes demo application.=
+
+*Descartes
+
+::Follow the tutorial at [http://wiki.ros.org/descartes/Tutorials/Getting%20Started%20with%20Descartes the gazebo wiki].
+
+*ABB support packages
+
+::The [http://wiki.ros.org/abb ABB metapackage].
+
+::The [http://wiki.ros.org/abb_experimental ABB experimental metapackage].
