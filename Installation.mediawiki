@@ -11,11 +11,15 @@
 ::The [http://wiki.ros.org/abb_experimental ABB experimental metapackage].
 
 *Clone the source of the demo to your catkin workspace.
-<code>git clone https://github.com/BasJ93/AR_POR.git</code>
 
+::<code>git clone https://github.com/BasJ93/AR_POR.git</code>
 
 *Build the demo
 
-<code>catkin_make</code>
+::<code>catkin_make</code>
+
+*Run the demo!
+
+::<code>roslaunch ar_por arm_irb120.launch</code>
 
 
