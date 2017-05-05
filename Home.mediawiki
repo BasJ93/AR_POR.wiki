@@ -1,8 +1,6 @@
 =Writing with the ABB IRB120=
 
-https://youtu.be/AckAJmeSMGk
-
-<iframe width="560" height="315" src="https://www.youtube.com/embed/AckAJmeSMGk" frameborder="0" allowfullscreen></iframe>
+A video of this demo can be found on [Youtube https://youtu.be/AckAJmeSMGk].
 
 ===The writing===
 
