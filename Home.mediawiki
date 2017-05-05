@@ -1,6 +1,6 @@
 =Writing with the ABB IRB120=
 
-A video of this demo can be found on [Youtube https://youtu.be/AckAJmeSMGk].
+A video of this demo can be found on [https://youtu.be/AckAJmeSMGk Youtube].
 
 ===The writing===
 
