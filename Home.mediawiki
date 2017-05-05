@@ -1,5 +1,9 @@
 =Writing with the ABB IRB120=
 
+https://youtu.be/AckAJmeSMGk
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/AckAJmeSMGk" frameborder="0" allowfullscreen></iframe>
+
 ===The writing===
 
 In this demo application, the IRB120 arm writes text on a sheet of A4 paper. The text can be arbitrary, and is drawn using the alphabet described below. To compute the motion plan for the arm, this path is fed to the Descartes planner. Descartes allows planning a semi-constrained path (5DOF) for a 6DOF arm. In this application the path is limited around the writing tip of the end effector. The arm is allowed to rotate the tool around the Z-axis, but not around the X or Y axis.
