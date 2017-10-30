@@ -40,7 +40,7 @@ Create the package that will become the IKFast plug-in:
 catkin_create_pkg irb120_pen_ikfast_manipulator
 </source>
 
-Generate the IKFast plug-in:
+Generate the IKFast plug-in, this will also update the MoveIt support package to use the IKFast solver:
 <source lang='bash'>
 cd irb120_pen_support/urdf
 rosrun moveit_kinematics create_ikfast_moveit_plugin.py irb120_pen manipulator irb120_pen_ikfast_manipulator ikfast61_irb120_pen_manipulator.cpp
