@@ -1,4 +1,4 @@
-Creating the IKFast plugin
+==Creating the IKFast plugin==
 
 Descartes has been designed to be used with IKFast. This means that an IKFast solver plug-in must be build for the robot to be used.
 
@@ -11,9 +11,10 @@ openrave
 Patching create_ikfast_moveit_plugin.
 
 First generate a collada file of your robot URDF:
+<source lang='bash'>
 cd irb120_pen_support/urdf
 rosrun collada_urdf urdf_to_collada irb120_pen.urdf irb120_pen.dae
-
+</source>
 Check this model using openrave:
 openrave.py irb120_pen.dae
 Check for the link names:
