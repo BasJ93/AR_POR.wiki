@@ -1,6 +1,6 @@
 ==Creating the IKFast plugin==
 
-Descartes has been designed to be used with IKFast. This means that an IKFast solver plug-in must be build for the robot to be used.
+Descartes has been designed to be used with IKFast. This means that an IKFast solver plug-in must be build for the robot to be used. All of the steps below have been performed on Ubuntu 14.04 and ROS Indigo.
 
 To build the IKFast plug-in the following tools are required:
 
