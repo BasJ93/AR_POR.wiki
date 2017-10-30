@@ -5,9 +5,17 @@ Descartes has been designed to be used with IKFast. This means that an IKFast so
 To build the IKFast plug-in the following tools are required:
 
 collada_urdf
+<source lang='bash'>
+sudo apt-get install ros-indigo-collada-urdf
+</source>
 moveit_kinematics
+<source lang='bash'>
+sudo apt-get install ros-indigo-moveit-kinematics
+</source>
 openrave
-
+<source lang='bash'>
+sudo apt-get install ros-indigo-openrave
+</source>
 Patching create_ikfast_moveit_plugin:
 The current version of the script on Indigo has a problem, as it generates ambiguous Isnans. By applying the patch detailed here: https://github.com/gavanderhoorn/moveit/commit/5d4e3a842bc279f168cf5edb0b7f0c81dd0e3bfe this can be solved.
 
