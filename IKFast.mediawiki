@@ -16,22 +16,37 @@ cd irb120_pen_support/urdf
 rosrun collada_urdf urdf_to_collada irb120_pen.urdf irb120_pen.dae
 </source>
 Check this model using openrave:
+<source lang='bash'>
 openrave.py irb120_pen.dae
+</source>
+
 Check for the link names:
+<source lang='bash'>
 openrave-robot.py irb120_pen.dae --info links
+</source>
 
 When the links are correct, use openrave to generate the C++ source for IKFast:
+<source lang='bash'>
 python `openrave-config --python-dir`/openravepy/_openravepy_/ikfast.py --robot=irb120_pen.dae --iktype=transform6d --baselink=1 --eelink=11 --savefile=ikfast61_irb120_pen_manipulator.cpp
+</source>
 
 Create a MoveIt robot support package, if it does not exist yet. Add all links to the kinematic chain group called manipulator:
+<source lang='bash'>
 roslaunch moveit_setup_assistant setup_assistant.launch
+</source>
 
 Create the package that will become the IKFast plug-in:
+<source lang='bash'>
 catkin_create_pkg irb120_pen_ikfast_manipulator
+</source>
 
 Generate the IKFast plug-in:
+<source lang='bash'>
 cd irb120_pen_support/urdf
 rosrun moveit_kinematics create_ikfast_moveit_plugin.py irb120_pen manipulator irb120_pen_ikfast_manipulator ikfast61_irb120_pen_manipulator.cpp
+</source>
 
 Lastly, compile all:
+<source lang='bash'>
 catkin_make
+</source>
