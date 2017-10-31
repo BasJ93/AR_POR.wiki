@@ -69,6 +69,8 @@ Lastly, compile all:
 catkin_make
 </source>
 
+
+=Sources=
 The basic steps to create the IKFast solution have been taken from the following tutorial: http://wiki.ros.org/Industrial/Tutorials/Create_a_Fast_IK_Solution
 
 The patch for the isnan() has been found on the following link: https://github.com/ros-planning/moveit/issues/584
