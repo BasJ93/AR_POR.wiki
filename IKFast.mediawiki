@@ -2,6 +2,8 @@
 
 Descartes has been designed to be used with IKFast. This means that an IKFast solver plug-in must be build for the robot to be used. All of the steps below have been performed on Ubuntu 14.04 and ROS Indigo.
 
+In these steps it is assumed that the IKFast solution is build for the customized ABB IRB120 robot used in this package.
+
 To build the IKFast plug-in the following tools are required:
 
 collada_urdf
