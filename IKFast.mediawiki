@@ -53,6 +53,8 @@ When the links are correct, use openrave to generate the C++ source for IKFast:
 python `openrave-config --python-dir`/openravepy/_openravepy_/ikfast.py --robot=irb120_pen.dae --iktype=transform6d --baselink=1 --eelink=11 --savefile=ikfast61_irb120_pen_manipulator.cpp
 </source>
 
+Even if you are just using a robot from the abb_experimental package, you will have to create a MoveIt support package, as the naming has changed with a recent commit, and the IKFast tools need to have consistent naming, which the ABB repo currently (2017-11-9) does not have.
+
 Create a MoveIt robot support package, if it does not exist yet. Add all links to the kinematic chain group called manipulator:
 <source lang='bash'>
 roslaunch moveit_setup_assistant setup_assistant.launch
