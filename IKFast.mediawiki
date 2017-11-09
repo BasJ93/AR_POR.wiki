@@ -23,6 +23,9 @@ sympy 0.7.0
 sudo pip install sympy==0.7.1
 </source>
 
+If you use ROS Kinetic please follow this guide to install openrave:
+https://scaron.info/teaching/installing-openrave-on-ubuntu-16.04.html
+
 
 Patching create_ikfast_moveit_plugin:
 The current version of the script on Indigo has a problem, as it generates ambiguous Isnans. By applying the patch detailed here: https://github.com/gavanderhoorn/moveit/commit/5d4e3a842bc279f168cf5edb0b7f0c81dd0e3bfe this can be solved. The script can be edited using the following command:
