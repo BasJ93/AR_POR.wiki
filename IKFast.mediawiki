@@ -1,8 +1,12 @@
-==Creating the IKFast plugin==
+===Creating the IKFast plugin===
 
 Descartes has been designed to be used with IKFast. This means that an IKFast solver plug-in must be build for the robot to be used. All of the steps below have been performed on Ubuntu 14.04 and ROS Indigo.
 
 In these steps it is assumed that the IKFast solution is build for the customized ABB IRB120 robot used in this package.
+
+==Tools==
+
+=Indigo=
 
 To build the IKFast plug-in the following tools are required:
 
@@ -23,8 +27,22 @@ sympy 0.7.0
 sudo pip install sympy==0.7.1
 </source>
 
-If you use ROS Kinetic please follow this guide to install openrave:
+=Kinetic=
+
+collada_urdf
+<source lang='bash'>
+sudo apt-get install ros-kinetic-collada-urdf
+</source>
+moveit_kinematics
+<source lang='bash'>
+sudo apt-get install ros-kinetic-moveit-kinematics
+</source>
+openrave, using this guide:
 https://scaron.info/teaching/installing-openrave-on-ubuntu-16.04.html
+sympy 0.7.0
+<source lang='bash'>
+sudo pip install sympy==0.7.1
+</source>
 
 
 Patching create_ikfast_moveit_plugin:
@@ -35,6 +53,7 @@ sudo nano -c /opt/ros/indigo/lib/moveit_kinematics/create_ikfast_moveit_plugin.p
 
 First generate a collada file of your robot URDF:
 <source lang='bash'>
+cd %your_catkin_ws%/src
 cd %your_robot%_support/urdf
 rosrun collada_urdf urdf_to_collada %your_robot%.urdf %your_robot%.dae
 </source>
@@ -62,12 +81,13 @@ roslaunch moveit_setup_assistant setup_assistant.launch
 
 Create the package that will become the IKFast plug-in:
 <source lang='bash'>
+cd %your_catkin_ws%/src
 catkin_create_pkg %your_robot%_ikfast_manipulator
 </source>
 
 Generate the IKFast plug-in, this will also update the MoveIt support package to use the IKFast solver:
 <source lang='bash'>
-cd irb120_pen_support/urdf
+cd %your_robot%_support/urdf
 rosrun moveit_kinematics create_ikfast_moveit_plugin.py %your_robot% manipulator %your_robot%_ikfast_manipulator ikfast61_%your_robot%_manipulator.cpp
 </source>
 
