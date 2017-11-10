@@ -1,4 +1,4 @@
-===Creating the IKFast plugin===
+=Creating the IKFast plugin=
 
 Descartes has been designed to be used with IKFast. This means that an IKFast solver plug-in must be build for the robot to be used. All of the steps below have been performed on Ubuntu 14.04 and ROS Indigo.
 
@@ -6,7 +6,7 @@ In these steps it is assumed that the IKFast solution is build for the customize
 
 ==Tools==
 
-=Indigo=
+===Indigo===
 
 To build the IKFast plug-in the following tools are required:
 
@@ -27,7 +27,7 @@ sympy 0.7.0
 sudo pip install sympy==0.7.1
 </source>
 
-=Kinetic=
+===Kinetic===
 
 collada_urdf
 <source lang='bash'>
